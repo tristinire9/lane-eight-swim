@@ -37,12 +37,13 @@ export class CameraRig {
     this.aspect = w / Math.max(1, h);
     this.camera.aspect = this.aspect;
     if (this.preview) this.framePreview();
+    else this.frameRace();
     this.camera.updateProjectionMatrix();
   }
 
   startRace(state: RaceState): void {
     this.preview = false;
-    this.camera.clearViewOffset();
+    this.frameRace();
     const p = state.swimmers.find((s) => s.id === state.playerId)!;
     this.follow.set(p.x, p.y, p.z);
     this.dir = p.heading > 0 ? 0 : Math.PI;
@@ -53,6 +54,13 @@ export class CameraRig {
     this.underMix = 0;
     this.orbit = 0;
     this.cut = true;
+  }
+
+  /** Upright, the touch pads fill the lower half: slide the swimmer up into the clear part. */
+  private frameRace(): void {
+    const { w, h } = this.size;
+    if (this.aspect < 1) this.camera.setViewOffset(w, h, 0, h * 0.19, w, h);
+    else this.camera.clearViewOffset();
   }
 
   startPreview(): void {

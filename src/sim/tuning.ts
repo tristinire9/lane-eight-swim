@@ -140,5 +140,5 @@ export const T = {
   /** Body centre to wall when the outstretched hand touches at the finish. */
   TOUCH_GAP: 0.9,
   /** The race is called this long after the player finishes. */
-  TIMEOUT: 12,
+  TIMEOUT: 5,
 } as const;

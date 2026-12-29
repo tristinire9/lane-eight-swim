@@ -33,7 +33,7 @@ export interface Skill {
 
 export function npcSkill(difficulty: Difficulty, rank: number, rng: Rng): Skill {
   // level 0 = clumsy, 1 = flawless. rank 0..1 spreads the field.
-  const [low, high] = { easy: [0.04, 0.47], medium: [0.34, 0.72], hard: [0.62, 0.98] }[difficulty];
+  const [low, high] = { easy: [0.04, 0.47], medium: [0.34, 0.72], hard: [0.6, 0.91] }[difficulty];
   const level = low + (high - low) * rank + rng.gauss(0.03);
   const mix = (bad: number, good: number): number => bad + (good - bad) * level;
   return {

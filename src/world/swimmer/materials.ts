@@ -52,23 +52,24 @@ float suitMask(vec3 p) {
 
 float accentMask(vec3 p) {
   float x = abs(p.x);
+  // One return: with several, Chrome on Windows warns of an uninitialised variable.
+  float mask = 0.0;
   if (uPattern == 1) {
     // A broad panel down each flank with a pinstripe beside it.
     float legX = mix(0.092, 0.132, clamp((0.95 - p.y) / 0.865, 0.0, 1.0));
-    if (p.y > 1.36) return 0.0;
     // Angle round the leg, or round a line inside the flank higher up, so the width stays even.
     float cx = mix(legX, 0.07, smoothstep(0.88, 1.0, p.y));
     float cz = -0.012 * smoothstep(0.5, 0.4, p.y) + 0.005;
     float d = abs(atan(p.z - cz, x - cx)) * mix(0.055, 0.08, smoothstep(0.4, 0.8, p.y));
-    return max(edge(0.03 - d), edge(0.0045 - abs(d - 0.043)));
-  }
-  if (uPattern == 2) return edge(p.x);
-  if (uPattern == 3) {
+    if (p.y <= 1.36) mask = max(edge(0.03 - d), edge(0.0045 - abs(d - 0.043)));
+  } else if (uPattern == 2) {
+    mask = edge(p.x);
+  } else if (uPattern == 3) {
     float v = (p.y - 0.65 * x + 0.03) / 0.15;
     float f = abs(fract(v) - 0.5);
-    return clamp((0.17 - f) / max(fwidth(v), 1e-4) + 0.5, 0.0, 1.0);
+    mask = clamp((0.17 - f) / max(fwidth(v), 1e-4) + 0.5, 0.0, 1.0);
   }
-  return 0.0;
+  return mask;
 }
 
 void paintFace(vec3 p, inout vec3 c, inout float gloss) {

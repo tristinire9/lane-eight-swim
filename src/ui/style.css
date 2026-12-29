@@ -294,7 +294,7 @@ input:checked + .face { border-color: var(--ink); background: var(--flag); box-s
 .pause-keys kbd { margin-right: 4px; border: 0; }
 
 /* ---------- Results ---------- */
-.results { position: absolute; inset: 0; display: grid; place-items: center; padding: calc(14px + var(--safe-t)) calc(14px + var(--safe-r)) calc(14px + var(--safe-b)) calc(14px + var(--safe-l)); }
+.results { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; padding: calc(14px + var(--safe-t)) calc(14px + var(--safe-r)) calc(14px + var(--safe-b)) calc(14px + var(--safe-l)); }
 .res-board { width: min(980px, 100%); max-height: 100%; display: flex; flex-direction: column; background: var(--board); }
 .res-board header { display: flex; align-items: center; gap: 24px; padding: 20px 26px 14px; background: var(--hot); color: var(--ink); }
 .res-board h2 { font-size: clamp(36px, 5vw, 62px); white-space: nowrap; }
